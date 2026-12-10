@@ -2567,72 +2567,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
         <script>
           window.onload = function() { window.print(); };
         <\/script>
-      <script>
-// Lugha ni mpangilio wa kifaa hiki; haiathiri taarifa za biashara wala vifaa vingine.
-(function(){
-  const KEY='faustine_ui_language_v1';
-  const translations={
-    'Mfumo wa Mapato, Mifuko 3, Manunuzi, Cash-Up, Executive AI & STATIONERY SERVICE . NET':'Income, 3 Funds, Purchases, Cash-Up, Executive AI & STATIONERY SERVICE . NET',
-    '🔒 Funga Mfumo':'🔒 Lock System','📊 Dashibodi & Ingiza':'📊 Dashboard & Entry','🛍️ Mauzo & Stock':'🛍️ Sales & Stock',
-    '📦 Orodha ya Bidhaa':'📦 Product List','＋ Sajili Bidhaa':'＋ Add Product','＋ Sajili Bidhaa Mpya':'＋ Add New Product',
-    '🛒 Rekodi Mauzo':'🛒 Sales Records','📦 Low Stock & Restock':'📦 Low Stock & Restock',
-    'Fungua Rekodi':'Open Records','Sajili Bidhaa':'Add Product','Bidhaa':'Product','Bidhaa Mpya':'New Product',
-    'Jina la Bidhaa':'Product Name','Bei ya Kununua':'Purchase Price','Bei ya Kuuza':'Selling Price',
-    'Idadi ya Stock':'Stock Quantity','Kiasi':'Amount','Tarehe':'Date','Mteja':'Customer','Maelezo':'Description',
-    'Hifadhi':'Save','Futa':'Delete','Hariri':'Edit','Ghairi':'Cancel','Funga':'Close','Tafuta':'Search',
-    'Chagua':'Select','Ongeza':'Add','Ondoa':'Remove','Jumla':'Total','Faida':'Profit','Hasara':'Loss',
-    'Mapato':'Income','Matumizi':'Expenses','Madeni':'Debts','Manunuzi':'Purchases','Stock':'Inventory',
-    'Dashibodi':'Dashboard','Mipangilio':'Settings','Ripoti':'Reports','Historia':'History',
-    'Hifadhi Mabadiliko':'Save Changes','Sawazisha Sasa':'Sync Now','Hali ya Mtandao':'Connection Status',
-    'Weka Nenosiri lako ili kufungua mfumo wa hesabu na uchambuzi wa biashara.':'Enter your password to open the business accounting and analytics system.',
-    'Weka Nenosiri...':'Enter Password...','Onyesha':'Show','Fungua Mfumo':'Open System',
-    'Umesahau nenosiri?':'Forgot password?','RESET PASSWORD / Umesahau nenosiri?':'RESET PASSWORD / Forgot password?',
-    'Orodha pana yenye stock, gharama, bei ya kuuza na faida inayotarajiwa.':'Full list showing stock, cost, selling price and expected profit.',
-    'Jaza taarifa za bidhaa. Stock ya mwanzo inaweza kuwa sifuri.':'Enter product details. Opening stock can be zero.',
-    'Rekodi Mauzo':'Sales Records','Historia ya Bidhaa':'Product History','Sajili Mauzo':'Record Sale',
-    'Bei ya kununua':'Purchase price','Bei ya kuuza':'Selling price','Kiasi cha stock':'Stock quantity',
-    'Kiwango cha chini cha stock':'Minimum stock level','Ongeza kwenye Mtaji':'Add to Capital',
-    'Local Only':'Local Only','Badili lugha / Change language':'Change language'
-  };
-  let lang=localStorage.getItem(KEY)==='en'?'en':'sw';
-  const originals=new WeakMap();
-  function translateNode(node){
-    if(node.nodeType!==Node.TEXT_NODE||!node.nodeValue||!node.nodeValue.trim())return;
-    if(!originals.has(node))originals.set(node,node.nodeValue);
-    const original=originals.get(node);
-    if(lang==='sw'){if(node.nodeValue!==original)node.nodeValue=original;return;}
-    let value=original;
-    Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(k=>{value=value.split(k).join(translations[k]);});
-    if(node.nodeValue!==value)node.nodeValue=value;
-  }
-  function translateTree(root){
-    if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
-    if(root.nodeType!==Node.ELEMENT_NODE&&root!==document)return;
-    if(root.matches&&root.matches('input,textarea')){
-      const ph=root.getAttribute('placeholder');if(ph&&translations[ph])root.setAttribute('placeholder',lang==='en'?translations[ph]:ph);
-    }
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    let n;while((n=walker.nextNode()))translateNode(n);
-  }
-  window.toggleSystemLanguage=function(){
-    lang=lang==='sw'?'en':'sw';localStorage.setItem(KEY,lang);
-    document.documentElement.lang=lang;
-    const btn=document.getElementById('languageToggle');if(btn)btn.textContent=lang==='sw'?'EN':'SW';
-    translateTree(document.body);
-  };
-  function start(){
-    document.documentElement.lang=lang;
-    const btn=document.getElementById('languageToggle');if(btn)btn.textContent=lang==='sw'?'EN':'SW';
-    translateTree(document.body);
-    const observer=new MutationObserver(records=>records.forEach(record=>{
-      record.addedNodes.forEach(node=>translateTree(node));
-      if(record.type==='characterData')translateNode(record.target);
-    }));
-    observer.observe(document.body,{subtree:true,childList:true,characterData:true});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-})();
-</script>
+      \n
 </body>
       </html>
     `);
@@ -5356,6 +5291,72 @@ ${question}
     initApp();
     startAutoLockMonitor();
   }
+</script>
+<script>
+// Lugha ni mpangilio wa kifaa hiki; haiathiri taarifa za biashara wala vifaa vingine.
+(function(){
+  const KEY='faustine_ui_language_v1';
+  const translations={
+    'Mfumo wa Mapato, Mifuko 3, Manunuzi, Cash-Up, Executive AI & STATIONERY SERVICE . NET':'Income, 3 Funds, Purchases, Cash-Up, Executive AI & STATIONERY SERVICE . NET',
+    '🔒 Funga Mfumo':'🔒 Lock System','📊 Dashibodi & Ingiza':'📊 Dashboard & Entry','🛍️ Mauzo & Stock':'🛍️ Sales & Stock',
+    '📦 Orodha ya Bidhaa':'📦 Product List','＋ Sajili Bidhaa':'＋ Add Product','＋ Sajili Bidhaa Mpya':'＋ Add New Product',
+    '🛒 Rekodi Mauzo':'🛒 Sales Records','📦 Low Stock & Restock':'📦 Low Stock & Restock',
+    'Fungua Rekodi':'Open Records','Sajili Bidhaa':'Add Product','Bidhaa':'Product','Bidhaa Mpya':'New Product',
+    'Jina la Bidhaa':'Product Name','Bei ya Kununua':'Purchase Price','Bei ya Kuuza':'Selling Price',
+    'Idadi ya Stock':'Stock Quantity','Kiasi':'Amount','Tarehe':'Date','Mteja':'Customer','Maelezo':'Description',
+    'Hifadhi':'Save','Futa':'Delete','Hariri':'Edit','Ghairi':'Cancel','Funga':'Close','Tafuta':'Search',
+    'Chagua':'Select','Ongeza':'Add','Ondoa':'Remove','Jumla':'Total','Faida':'Profit','Hasara':'Loss',
+    'Mapato':'Income','Matumizi':'Expenses','Madeni':'Debts','Manunuzi':'Purchases','Stock':'Inventory',
+    'Dashibodi':'Dashboard','Mipangilio':'Settings','Ripoti':'Reports','Historia':'History',
+    'Hifadhi Mabadiliko':'Save Changes','Sawazisha Sasa':'Sync Now','Hali ya Mtandao':'Connection Status',
+    'Weka Nenosiri lako ili kufungua mfumo wa hesabu na uchambuzi wa biashara.':'Enter your password to open the business accounting and analytics system.',
+    'Weka Nenosiri...':'Enter Password...','Onyesha':'Show','Fungua Mfumo':'Open System',
+    'Umesahau nenosiri?':'Forgot password?','RESET PASSWORD / Umesahau nenosiri?':'RESET PASSWORD / Forgot password?',
+    'Orodha pana yenye stock, gharama, bei ya kuuza na faida inayotarajiwa.':'Full list showing stock, cost, selling price and expected profit.',
+    'Jaza taarifa za bidhaa. Stock ya mwanzo inaweza kuwa sifuri.':'Enter product details. Opening stock can be zero.',
+    'Rekodi Mauzo':'Sales Records','Historia ya Bidhaa':'Product History','Sajili Mauzo':'Record Sale',
+    'Bei ya kununua':'Purchase price','Bei ya kuuza':'Selling price','Kiasi cha stock':'Stock quantity',
+    'Kiwango cha chini cha stock':'Minimum stock level','Ongeza kwenye Mtaji':'Add to Capital',
+    'Local Only':'Local Only','Badili lugha / Change language':'Change language'
+  };
+  let lang=localStorage.getItem(KEY)==='en'?'en':'sw';
+  const originals=new WeakMap();
+  function translateNode(node){
+    if(node.nodeType!==Node.TEXT_NODE||!node.nodeValue||!node.nodeValue.trim())return;
+    if(!originals.has(node))originals.set(node,node.nodeValue);
+    const original=originals.get(node);
+    if(lang==='sw'){node.nodeValue=original;return;}
+    let value=original;
+    Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(k=>{value=value.split(k).join(translations[k]);});
+    node.nodeValue=value;
+  }
+  function translateTree(root){
+    if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
+    if(root.nodeType!==Node.ELEMENT_NODE&&root!==document)return;
+    if(root.matches&&root.matches('input,textarea')){
+      const ph=root.getAttribute('placeholder');if(ph&&translations[ph])root.setAttribute('placeholder',lang==='en'?translations[ph]:ph);
+    }
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let n;while((n=walker.nextNode()))translateNode(n);
+  }
+  window.toggleSystemLanguage=function(){
+    lang=lang==='sw'?'en':'sw';localStorage.setItem(KEY,lang);
+    document.documentElement.lang=lang;
+    const btn=document.getElementById('languageToggle');if(btn)btn.textContent=lang==='sw'?'EN':'SW';
+    translateTree(document.body);
+  };
+  function start(){
+    document.documentElement.lang=lang;
+    const btn=document.getElementById('languageToggle');if(btn)btn.textContent=lang==='sw'?'EN':'SW';
+    translateTree(document.body);
+    const observer=new MutationObserver(records=>records.forEach(record=>{
+      record.addedNodes.forEach(node=>translateTree(node));
+      if(record.type==='characterData')translateNode(record.target);
+    }));
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 </body>
 </html>
