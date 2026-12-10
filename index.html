@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
@@ -578,10 +577,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
 
   <!-- ================= TAB 1: DASHIBODI & INGIZA ================= -->
   <div id="dashboard" class="section active">
-    <div class="card" style="border:1px solid #bfdbfe;background:linear-gradient(120deg,#eff6ff,#ffffff);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-      <div style="min-width:220px;flex:1"><div class="card-title" style="color:#1e40af">🤖 Msaidizi wa Biashara wa AI</div><p style="font-size:.82rem;color:#475569;margin-top:5px">Uliza kuhusu mauzo, madeni, mtaji, matumizi, stock au faida. AI itatumia taarifa zilizopo kwenye mfumo na kueleza hatua kwa lugha rahisi.</p><div id="aiModeBadgeDashboard" style="font-size:.72rem;color:#64748b;margin-top:6px">AI Assistant • Inasubiri swali lako</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" onclick="toggleAiDrawer()">🤖 Uliza AI</button><button class="btn btn-outline" type="button" onclick="askAiPreset('Nipe muhtasari wa biashara yangu na mambo matatu ya kufanya leo.')">Muhtasari wa biashara</button></div>
-    </div>
     <div class="grid-4">
       <div class="bucket mtaji">
         <div class="bucket-label">Mtaji Uliobaki (Stationery)</div>
@@ -651,9 +646,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
       <div class="card">
         <div class="card-header">
           <div class="card-title">🛒 Manunuzi ya Vifaa (Yanatoka Mtaji)</div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="openShoppingModal()" style="border-color:var(--primary-light); color:var(--primary);">
-            📦 Low Stock &amp; Restock (<span id="shopBadgeCount">0</span>)
-          </button>
         </div>
         <form onsubmit="addExpense(event)">
           <div class="row-inputs">
@@ -762,8 +754,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
           <div class="pro-table-wrap"><table class="pro-table"><thead><tr><th>Bidhaa</th><th>Stock</th><th>Bei ya kununua</th><th>Bei ya kuuza</th><th>Faida/p</th><th>Hali</th><th>Hatua</th></tr></thead><tbody id="productsTableBody"><tr><td colspan="7" class="pro-empty">Hakuna bidhaa zilizosajiliwa.</td></tr></tbody></table></div>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">🧾 Historia ya Mauzo ya Bidhaa</div><button class="btn btn-outline btn-sm" onclick="askAiPreset('Chambua mauzo ya bidhaa, faida na bidhaa zinazoongoza kwa kutumia taarifa za inventory.')">🤖 AI ichambue</button></div>
-          <div class="pro-table-wrap"><table class="pro-table"><thead><tr><th>Tarehe</th><th>Bidhaa</th><th>Idadi</th><th>Jumla</th><th>Faida ghafi</th></tr></thead><tbody id="productSalesBody"><tr><td colspan="5" class="pro-empty">Bado hakuna mauzo ya bidhaa.</td></tr></tbody></table></div>
+          <div class="card-header"><div class="card-title">🧾 Rekodi za Mauzo ya Bidhaa</div><button class="btn btn-primary btn-sm" type="button" onclick="openProductSalesModal()">Fungua Rekodi &amp; Vichujio</button></div>
+          <p style="font-size:.82rem;color:var(--muted);">Historia imehamishiwa kwenye dirisha dogo ili ukurasa wa Kituo cha Mauzo ubaki mfupi na safi.</p>
+          <div id="productSalesQuickSummary" style="font-size:.8rem;color:var(--muted);margin-top:8px;"></div>
         </div>
       </div>
       <div>
@@ -779,15 +772,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
           <p style="font-size:.73rem;color:var(--muted);margin-top:8px">Mauzo haya yataingia kwenye mapato ya Stationery na kugawiwa kwa asilimia zako zilizopo. Hakuna kurekodi mapato mara ya pili.</p>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">📥 Ongeza Stock / Manunuzi</div></div>
-          <form onsubmit="recordProductPurchase(event)">
-            <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost()" required><option value="">Chagua bidhaa...</option></select>
-            <div class="row-inputs"><div><label>Idadi iliyonunuliwa</label><input id="purchaseQty" type="number" min="1" step="1" required></div><div><label>Bei ya kununua kwa kipande</label><input id="purchaseCost" type="number" min="0" step="any" required></div></div>
-            <div class="row-inputs"><div><label>Tarehe</label><input id="purchaseDate" type="date" required></div><div><label>Supplier (hiari)</label><input id="purchaseSupplier" type="text" placeholder="Jina la supplier"></div></div>
-            <label>Maelezo (hiari)</label><input id="purchaseNote" type="text" placeholder="Namba ya risiti / maelezo">
-            <button class="btn btn-expense btn-block" type="submit">Hifadhi Manunuzi na Ongeza Stock</button>
-          </form>
-          <p style="font-size:.73rem;color:var(--muted);margin-top:8px">Gharama ya manunuzi itarekodiwa kwenye matumizi ya mtaji kama manunuzi ya zamani, ili fedha zisihesabiwe mara mbili.</p>
+          <div class="card-header"><div class="card-title">📦 Low Stock, Restocking &amp; Shopping List</div><span class="badge b-low" id="shopBadgeCount">0</span></div>
+          <p style="font-size:.83rem;color:var(--muted);margin-bottom:12px;">Dhibiti bidhaa zinazokaribia kuisha, ongeza stock/manunuzi na tengeneza shopping list kutoka sehemu moja.</p>
+          <div id="inventoryRestockSummary" class="pro-help">Inapakia hali ya stock...</div>
+          <button class="btn btn-primary btn-block" type="button" onclick="openShoppingModal()">Fungua Kituo cha Low Stock &amp; Restocking</button>
+          <p style="font-size:.73rem;color:var(--muted);margin-top:8px">Restocking hapa itaongeza stock ya bidhaa husika na kurekodi gharama kwenye mtaji mara moja.</p>
         </div>
       </div>
     </div>
@@ -1045,6 +1034,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
   </div>
 </div>
 
+
+<!-- ================= POP-UP: PRODUCT SALES RECORDS & FILTERS ================= -->
+<div id="productSalesModal" class="modal-backdrop" onclick="if(event.target===this) closeProductSalesModal()">
+ <div class="modal-box" style="max-width:820px;">
+  <div class="modal-header"><div class="card-title">🧾 Historia ya Mauzo ya Bidhaa</div><button class="modal-close" onclick="closeProductSalesModal()">&times;</button></div>
+  <div class="row-inputs"><div><label>Tafuta bidhaa</label><input id="salesFilterProduct" type="search" placeholder="Andika jina la bidhaa..." oninput="renderProductSalesHistory()"></div><div><label>Chuja kwa tarehe</label><input id="salesFilterDate" type="date" onchange="renderProductSalesHistory()"></div></div>
+  <div class="grid-3" id="productSalesFilterSummary" style="margin-bottom:12px;"></div>
+  <div class="pro-table-wrap"><table class="pro-table"><thead><tr><th>Tarehe</th><th>Bidhaa</th><th>Idadi</th><th>Jumla</th><th>Faida ghafi</th></tr></thead><tbody id="productSalesBody"></tbody></table></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="btn btn-outline" onclick="clearProductSalesFilters()">Ondoa vichujio</button></div>
+ </div>
+</div>
+
 <!-- ================= PRODUCT REGISTRATION MODAL ================= -->
 <div id="productModal" class="modal-backdrop" onclick="if(event.target===this) closeProductForm()">
   <div class="modal-box" style="max-width:560px">
@@ -1213,6 +1214,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
       Fuatilia stock iliyopo na kiwango cha chini (Low Stock Alert). Unaweza ku-restock moja kwa moja au ku-print orodha safi ya manunuzi.
     </p>
 
+    <div class="card" style="padding:13px;margin-bottom:14px;box-shadow:none;">
+      <div class="card-title" style="font-size:.94rem;margin-bottom:8px;">⚠️ Bidhaa za Mfumo Zenye Stock Ndogo</div>
+      <div id="integratedLowStockList"></div>
+    </div>
+    <div class="card" style="padding:13px;margin-bottom:14px;box-shadow:none;">
+      <div class="card-title" style="font-size:.94rem;margin-bottom:8px;">📥 Rekodi Restocking / Manunuzi</div>
+      <form onsubmit="recordProductPurchase(event)">
+        <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost()" required><option value="">Chagua bidhaa...</option></select>
+        <div class="row-inputs"><div><label>Idadi iliyonunuliwa</label><input id="purchaseQty" type="number" min="1" step="1" required></div><div><label>Bei ya kununua kwa kipande</label><input id="purchaseCost" type="number" min="0" step="any" required></div></div>
+        <div class="row-inputs"><div><label>Tarehe</label><input id="purchaseDate" type="date" required></div><div><label>Supplier (hiari)</label><input id="purchaseSupplier" type="text" placeholder="Jina la supplier"></div></div>
+        <label>Maelezo (hiari)</label><input id="purchaseNote" type="text" placeholder="Namba ya risiti / maelezo">
+        <button class="btn btn-expense btn-block" type="submit">Hifadhi Manunuzi na Ongeza Stock</button>
+      </form>
+    </div>
+    <div class="card-title" style="font-size:.94rem;margin-bottom:8px;">📝 Shopping List ya Ziada</div>
     <form onsubmit="addShoppingItem(event)" style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
       <div class="row-inputs" style="grid-template-columns: 2fr 1fr 1fr;">
         <div>
@@ -1294,6 +1310,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
       </table>
     </div>
     <div id="weeklyCompInsight" class="chart-interp"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" class="btn btn-primary btn-sm" id="weeklyTrendToggle" onclick="toggleMonthlyWeeklyTrend()">📊 Onyesha Graph ya Mwezi</button>
+      <select id="weeklyTrendType" aria-label="Aina ya graph" onchange="renderMonthlyWeeklyTrend()" style="width:auto;margin:0;min-width:130px;"><option value="line">Line graph</option><option value="bar">Bar graph</option></select>
+    </div>
+    <div id="monthlyWeeklyTrendWrap" class="weekly-intensive-chart-wrap" style="display:none;margin-top:10px;">
+      <div style="font-weight:800;font-size:.88rem;margin-bottom:8px;">📈 Mwenendo wa Mapato kwa Wiki Ndani ya Mwezi</div>
+      <div class="weekly-intensive-chart-box"><canvas id="chartMonthlyWeeklyTrend"></canvas></div>
+      <div class="chart-interp" id="monthlyWeeklyTrendInsight"></div>
+    </div>
 
     <!-- UCHAMBUZI & ULINGANISHO WA WIKI (WEEKLY INTENSIVE) CHINI YA TABLE -->
     <div class="weekly-intensive-box" id="weeklyIntensiveSection">
@@ -2258,8 +2283,32 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
 
   function openShoppingModal() {
     renderShoppingList();
+    renderIntegratedLowStock();
     document.getElementById("shoppingModal").classList.add("open");
-    setTimeout(() => document.getElementById("shopItemName").focus(), 100);
+    setTimeout(() => document.getElementById("shopItemName")?.focus(), 100);
+  }
+
+  function renderIntegratedLowStock() {
+    ensureInventoryData();
+    const el=document.getElementById('integratedLowStockList');
+    if(!el) return;
+    const low=db.products.filter(p=>Number(p.stock||0)<=Number(p.minStock||0));
+    const summary=document.getElementById('inventoryRestockSummary');
+    if(summary) summary.textContent=`Bidhaa ${db.products.length} • Stock ndogo ${low.length} • Jumla ya vipande ${db.products.reduce((n,p)=>n+Number(p.stock||0),0)}`;
+    if(!low.length){el.innerHTML='<div class="pro-empty">Hakuna bidhaa yenye stock ndogo kwa sasa. Stock zote ziko juu ya kiwango cha tahadhari.</div>';return;}
+    el.innerHTML=low.map(p=>`<div class="shop-item low-stock"><div style="flex:1;min-width:160px"><div class="shop-name">${escapeHtml(p.name)} <span class="badge b-low">LOW STOCK</span></div><div style="font-size:.76rem;color:var(--muted)">Iliyopo: <b>${Number(p.stock||0)}</b> • Kiwango cha chini: ${Number(p.minStock||0)}</div></div><button type="button" class="btn btn-primary btn-sm" onclick="startRestockProduct('${p.id}')">📥 Restock</button><button type="button" class="btn btn-outline btn-sm" onclick="addProductToShoppingList('${p.id}')">＋ Shopping list</button></div>`).join('');
+  }
+  function startRestockProduct(id){
+    const p=db.products.find(x=>x.id===id); if(!p)return;
+    document.getElementById('purchaseProduct').value=id; fillPurchaseCost();
+    document.getElementById('purchaseQty').focus();
+    showToast(`Weka idadi ya ${p.name} kwenye fomu ya Restocking.`);
+  }
+  function addProductToShoppingList(id){
+    const p=db.products.find(x=>x.id===id); if(!p)return;
+    if(db.shoppingList.some(x=>String(x.productId||'')===String(id))) return showToast('Bidhaa hii tayari ipo kwenye Shopping List.');
+    db.shoppingList.unshift({id:inventoryId(),productId:id,name:p.name,stock:Number(p.stock||0),minStock:Number(p.minStock||0),qty:'Vipande',checked:false,addedDate:getTodayStr()});
+    saveDB();renderShoppingList();updateShoppingBadge();showToast('Bidhaa imeongezwa kwenye Shopping List.');
   }
   function closeShoppingModal() {
     document.getElementById("shoppingModal").classList.remove("open");
@@ -2296,6 +2345,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
   function decrementStockItem(id) {
     const item = db.shoppingList.find(x => x.id === id);
     if (!item) return;
+    if(item.productId){
+      const product=db.products.find(p=>String(p.id)===String(item.productId));
+      if(!product)return;
+      if(Number(product.stock||0)<=0)return showToast(`⚠️ "${product.name}" tayari ina stock 0.`);
+      product.stock=Number(product.stock||0)-1;item.stock=product.stock;
+      db.stockMovements.push({id:inventoryId(),productId:product.id,type:'adjustment',qty:-1,costPrice:Number(product.costPrice||0),date:getTodayStr(),note:'Marekebisho kutoka Shopping List'});
+      saveDB();renderShoppingList();renderInventory();updateShoppingBadge();return showToast(`Stock ya ${product.name} imerekebishwa: ${product.stock}.`);
+    }
     const currentStock = Number(item.stock ?? 0);
     if (currentStock <= 0) {
       return showToast(`⚠️ "${item.name}" tayari ina stock 0.`);
@@ -2310,6 +2367,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
   function quickRestockItem(id) {
     const item = db.shoppingList.find(x => x.id === id);
     if (!item) return;
+    if(item.productId){ startRestockProduct(item.productId); return; }
     const addQtyStr = prompt(`Restock "${item.name}" (Stock sasa: ${item.stock ?? 0}). Weka idadi unayoongeza:`, "5");
     if (addQtyStr === null) return;
     const addQty = parseInt(addQtyStr, 10);
@@ -2360,7 +2418,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
   }
 
   function updateShoppingBadge() {
-    const lowCount = db.shoppingList.filter(x => isLowStockItem(x)).length;
+    ensureInventoryData();
+    const lowCount = db.products.filter(p=>Number(p.stock||0)<=Number(p.minStock||0)).length + db.shoppingList.filter(x => isLowStockItem(x)).length;
     const activeCount = db.shoppingList.filter(x => !x.checked).length;
     const badgeEl = document.getElementById("shopBadgeCount");
     if (badgeEl) {
@@ -2373,7 +2432,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
     const summaryEl = document.getElementById("shopSummaryText");
     const total = db.shoppingList.length;
     const lowCount = db.shoppingList.filter(x => isLowStockItem(x)).length;
-    summaryEl.textContent = `Jumla: Bidhaa ${total} | Low Stock: ${lowCount}`;
+    summaryEl.textContent = `Shopping List: ${total} | Low Stock ya orodha: ${lowCount}`;
 
     if (total === 0) {
       container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted); border:1px dashed var(--border); border-radius:12px;">
@@ -2902,14 +2961,31 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
     }
 
     document.getElementById("weeklyComparisonModal").classList.add("open");
+    document.getElementById('monthlyWeeklyTrendWrap').style.display='none';
+    document.getElementById('weeklyTrendToggle').textContent='📊 Onyesha Graph ya Mwezi';
+    if(charts.monthlyWeeklyTrend){charts.monthlyWeeklyTrend.destroy();charts.monthlyWeeklyTrend=null;}
     setTimeout(() => renderWeeklyIntensiveSection(), 60);
   }
 
+  function toggleMonthlyWeeklyTrend(){
+    const wrap=document.getElementById('monthlyWeeklyTrendWrap');const btn=document.getElementById('weeklyTrendToggle');
+    const opening=wrap.style.display==='none'||!wrap.style.display;wrap.style.display=opening?'block':'none';
+    btn.textContent=opening?'Ficha Graph ya Mwezi':'📊 Onyesha Graph ya Mwezi';
+    if(opening) setTimeout(renderMonthlyWeeklyTrend,50); else if(charts.monthlyWeeklyTrend){charts.monthlyWeeklyTrend.destroy();charts.monthlyWeeklyTrend=null;}
+  }
+  function renderMonthlyWeeklyTrend(){
+    const canvas=document.getElementById('chartMonthlyWeeklyTrend');if(!canvas||document.getElementById('monthlyWeeklyTrendWrap').style.display==='none')return;
+    const data=buildWeeklyComparisonData(),weeks=data.weeks||[];const type=document.getElementById('weeklyTrendType').value;
+    if(charts.monthlyWeeklyTrend)charts.monthlyWeeklyTrend.destroy();
+    const values=weeks.map(w=>Number(w.totalIncome||0));
+    charts.monthlyWeeklyTrend=new Chart(canvas,{type,data:{labels:weeks.map(w=>w.label||`Wiki ${w.weekNum}`),datasets:[{label:'Mapato ya wiki (TZS)',data:values,borderColor:'#1d4ed8',backgroundColor:type==='bar'?'rgba(37,99,235,.65)':'rgba(37,99,235,.12)',borderWidth:2.5,tension:.32,fill:type==='line'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtTZS(c.parsed.y||0)}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>Number(v).toLocaleString('en-US')}},x:{grid:{display:false}}}}});
+    const active=weeks.filter(w=>Number(w.totalIncome||0)>0);const insight=document.getElementById('monthlyWeeklyTrendInsight');
+    if(insight){if(!active.length)insight.textContent='Bado hakuna mapato ya wiki za mwezi huu.';else{const best=active.reduce((a,b)=>a.totalIncome>b.totalIncome?a:b);const lowest=active.reduce((a,b)=>a.totalIncome<b.totalIncome?a:b);insight.textContent=`Wiki yenye mapato mengi ni Wiki ${best.weekNum} (${fmtTZS(best.totalIncome)}); kiwango cha chini ni Wiki ${lowest.weekNum} (${fmtTZS(lowest.totalIncome)}). Grafu inaonyesha mabadiliko ya mapato ya wiki kwa wiki.`;}}
+  }
+
   function closeWeeklyComparisonModal() {
-    if (charts.weeklyIntensive) {
-      charts.weeklyIntensive.destroy();
-      charts.weeklyIntensive = null;
-    }
+    if (charts.weeklyIntensive) { charts.weeklyIntensive.destroy(); charts.weeklyIntensive = null; }
+    if (charts.monthlyWeeklyTrend) { charts.monthlyWeeklyTrend.destroy(); charts.monthlyWeeklyTrend = null; }
     document.getElementById("weeklyComparisonModal").classList.remove("open");
   }
 
@@ -3191,7 +3267,7 @@ Biashara: Faustine Stationery Services & STATIONERY SERVICE . NET`;
     );
   }
 
-  function buildFullSystemDataContext() {
+  function buildFullSystemDataContext(userQuestion = "") {
     const t = calculateTotals();
     const p = computeGoalProjection();
     const today = getTodayStr();
@@ -3253,9 +3329,12 @@ Biashara: Faustine Stationery Services & STATIONERY SERVICE . NET`;
     const statAvgSpanDay = Math.round(statSum / spanDays);
     const wifiAvgSpanDay = Math.round(wifiSum / spanDays);
 
-    const lowItems = db.shoppingList.filter(x => isLowStockItem(x));
+    const lowItems = [
+      ...(db.products || []).filter(x => Number(x.stock || 0) <= Number(x.minStock || 0)).map(x => ({...x, source:"inventory"})),
+      ...(db.shoppingList || []).filter(x => isLowStockItem(x)).map(x => ({...x, source:"shopping-list"}))
+    ];
     const lowStockText = lowItems.length > 0
-      ? lowItems.map(i => `${i.name} (Stock: ${i.stock ?? 0}, Min: ${i.minStock ?? 2}, Kipimo: ${i.qty || "-"})`).join("; ")
+      ? lowItems.map(i => `${i.name} (Stock: ${i.stock ?? 0}, Min: ${i.minStock ?? 2}, Chanzo: ${i.source})`).join("; ")
       : "Hakuna bidhaa zilizo Low Stock";
 
     const recentTxsText = [...db.transactions]
@@ -3272,6 +3351,18 @@ Biashara: Faustine Stationery Services & STATIONERY SERVICE . NET`;
       bizLocation: db.settings?.bizLocation || "",
       bizPhone: db.settings?.bizPhone || ""
     };
+    const qLower = String(userQuestion || "").toLowerCase();
+    const wantsDebt = /deni|madeni|mteja|kulipa|overdue/.test(qLower);
+    const wantsStock = /stock|stoki|bidhaa|restock|manunuzi ya bidhaa|shopping|inventory/.test(qLower);
+    const wantsSales = /mauzo|sales|bidhaa|faida|mapato|revenue/.test(qLower);
+    const wantsExpenses = /matumizi|gharama|manunuzi|mtaji|cash|salio|reconcile/.test(qLower);
+    const isBroad = !userQuestion || /muhtasari|hali ya biashara|biashara yangu|chambua kila|uchambuzi wa jumla|taarifa zote/.test(qLower);
+    const selectedTransactions = isBroad ? db.transactions : db.transactions.filter(x =>
+      (wantsDebt && (x.type === "debtCapital" || x.category === "debt")) ||
+      (wantsSales && (x.type === "stationery" || x.source === "pos")) ||
+      (wantsExpenses && (x.type === "expense" || x.type === "salio" || x.type === "debtCapital")) ||
+      (wantsStock && (x.category === "inventory_purchase" || x.source === "pos"))
+    );
     const aiSnapshot = {
       business: "FAUSTINE STATIONERY SERVICES / STATIONERY SERVICE . NET",
       snapshotAt: new Date().toISOString(),
@@ -3280,20 +3371,21 @@ Biashara: Faustine Stationery Services & STATIONERY SERVICE . NET`;
       totals: t,
       goalProjection: p,
       chartAnalytics: chartData,
-      transactions: db.transactions,
-      debts: db.debts || [],
+      dataScope: isBroad ? "full" : "question-relevant subset; totals and summaries remain global",
+      transactions: selectedTransactions,
+      debts: (isBroad || wantsDebt) ? (db.debts || []) : [],
       debtSummary: {
         totalOutstanding: (db.debts || []).reduce((sum, d) => sum + getDebtBalance(d), 0),
         overdueCount: (db.debts || []).filter(isDebtOverdue).length,
         overdueOutstanding: (db.debts || []).filter(isDebtOverdue).reduce((sum, d) => sum + getDebtBalance(d), 0)
       },
-      shoppingList: db.shoppingList,
-      products: db.products || [],
-      productSales: db.productSales || [],
-      stockMovements: db.stockMovements || [],
+      shoppingList: (isBroad || wantsStock) ? (db.shoppingList || []) : [],
+      products: (isBroad || wantsStock || wantsSales) ? (db.products || []) : [],
+      productSales: (isBroad || wantsSales) ? (db.productSales || []) : [],
+      stockMovements: (isBroad || wantsStock) ? (db.stockMovements || []) : [],
       inventorySummary: { productCount:(db.products||[]).length, totalUnits:(db.products||[]).reduce((a,p)=>a+Number(p.stock||0),0), lowStock:(db.products||[]).filter(p=>Number(p.stock||0)<=Number(p.minStock||0)).map(p=>({name:p.name,stock:p.stock,minStock:p.minStock})), stockValue:(db.products||[]).reduce((a,p)=>a+Number(p.stock||0)*Number(p.costPrice||0),0), grossProfit:(db.productSales||[]).reduce((a,x)=>a+Number(x.grossProfit||0),0) },
-      reconciliations: db.reconciliations,
-      closedReports: db.closedReports
+      reconciliations: (isBroad || wantsExpenses) ? db.reconciliations : [],
+      closedReports: isBroad ? db.closedReports : []
     };
     const fullAiDataJson = JSON.stringify(aiSnapshot);
 
@@ -3514,7 +3606,7 @@ LUGHA NA MUUNDO:
 
 INTENSIVE LOGICAL ANALYSIS:
 1. Chunguza swali, lengo, kipindi, vipimo na data inayohitajika.
-2. Tumia data yote husika ndani ya FULL_SYSTEM_DATA_JSON, si muhtasari pekee. Soma miamala yote, tarehe, notes, mgawanyo wa kila muamala, madeni na malipo yake, bidhaa/stock (products), mauzo ya POS (productSales), stock movements, manunuzi, matengenezo, matumizi ya salio, mifuko, reconciliation na ripoti zilizofungwa.
+2. Tumia data yote inayohusika na swali ndani ya FULL_SYSTEM_DATA_JSON. Snapshot inaweza kuwa imechujwa kwa mada ili kupunguza token; totals na summaries zake zinaonyesha hesabu za mfumo mzima. Usihitimishe kuhusu rekodi ambazo hazipo kwenye snapshot.
 3. Kwa maswali ya kipindi maalum, chuja miamala kwa tarehe halisi na uonyeshe kipindi kilichotumika. Kwa maswali ya deni, hesabu salio kwa kila mteja (kiasi cha awali pungufu ya malipo) na tambua yaliyovuka dueDate.
 4. Fanya cross-check ya jumla na sehemu zake. Tambua data pungufu, zisizolingana, outliers, mwenendo, mabadiliko, uwiano na hatari. Unapotaja takwimu, onesha kiasi na chanzo/kipengele husika.
 4. Usichanganye mapato, faida, mtaji, akiba, matumizi, cash flow na salio. Usidai faida halisi bila gharama zote.
@@ -3597,7 +3689,12 @@ ${String(userQuestion || "").trim()}
               if ([401, 403].includes(response.status)) {
                 return { ok: false, reason: `${message}. Hakiki API Key, ruhusa za Gemini API na mipangilio ya Google AI Studio.` };
               }
-              if (![408, 429, 500, 502, 503, 504].includes(response.status)) break;
+              if (response.status === 429) {
+                // Quota/rate-limit haitatumiwa tena mara tatu kwa sekunde chache; jaribu model mbadala.
+                modelUnavailable = true;
+                break;
+              }
+              if (![408, 500, 502, 503, 504].includes(response.status)) break;
               if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1200 * Math.pow(2, attempt)));
               continue;
             }
@@ -3643,7 +3740,7 @@ ${String(userQuestion || "").trim()}
         if (modelUnavailable) break;
       }
     }
-    return { ok: false, reason: `${lastErr}. Mfumo umejaribu modeli mbadala na marudio ya hitilafu za muda mfupi.` };
+    return { ok: false, reason: `${lastErr}. Mfumo umejaribu modeli mbadala bila kurudia maombi ya quota yaliyokwisha. Ikiwa modeli zote zimefikia kikomo, subiri muda wa quota kuisha au tumia API project yenye kiwango kinachofaa.` };
   }
 
   async function processAiQuestion(questionText) {
@@ -3659,7 +3756,7 @@ ${String(userQuestion || "").trim()}
       return;
     }
 
-    const ctx = buildFullSystemDataContext();
+    const ctx = buildFullSystemDataContext(question);
     const loadingBubble = appendAiMessage(
       "Nafanya intensive logical analysis: nakagua data husika, ninahakiki hesabu na formula, kisha ninaandaa majibu na jedwali/grafu pale yanapohitajika...",
       "bot"
@@ -3756,11 +3853,27 @@ ${String(userQuestion || "").trim()}
     tbody.innerHTML=products.length?products.map(p=>`<tr><td><b>${escapeHtml(p.name)}</b></td><td>${Number(p.stock||0)}</td><td>${fmtTZS(p.costPrice)}</td><td>${fmtTZS(p.sellingPrice)}</td><td>${fmtTZS(Number(p.sellingPrice)-Number(p.costPrice))}</td><td><span class="pro-pill ${Number(p.stock||0)<=Number(p.minStock||0)?'low':''}">${Number(p.stock||0)<=Number(p.minStock||0)?'Stock ndogo':'Inatosha'}</span></td><td><button class="btn btn-outline btn-sm" onclick="editProduct('${p.id}')">Hariri</button> <button class="btn btn-outline btn-sm" onclick="deleteProduct('${p.id}')">Futa</button></td></tr>`).join(''):'<tr><td colspan="7" class="pro-empty">Hakuna bidhaa. Bonyeza “Sajili Bidhaa” kuanza.</td></tr>';
     const opts='<option value="">Chagua bidhaa...</option>'+products.map(p=>`<option value="${p.id}">${escapeHtml(p.name)} — Stock ${Number(p.stock||0)} — ${fmtTZS(p.sellingPrice)}</option>`).join('');
     document.getElementById('posProductSelect').innerHTML=opts; document.getElementById('purchaseProduct').innerHTML=opts;
-    const salesBody=document.getElementById('productSalesBody');
-    const rows=db.productSales.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
-    salesBody.innerHTML=rows.length?rows.map(s=>`<tr><td>${escapeHtml(s.date)}</td><td>${escapeHtml((s.items||[]).map(i=>i.name+' × '+i.qty).join(', '))}</td><td>${(s.items||[]).reduce((a,i)=>a+Number(i.qty||0),0)}</td><td>${fmtTZS(s.total)}</td><td>${fmtTZS(s.grossProfit)}</td></tr>`).join(''):'<tr><td colspan="5" class="pro-empty">Bado hakuna mauzo ya bidhaa.</td></tr>';
+    const salesSummary=document.getElementById('productSalesQuickSummary');
+    if(salesSummary){const count=db.productSales.length;const amount=db.productSales.reduce((n,x)=>n+Number(x.total||0),0);salesSummary.textContent=`Rekodi ${count} • Jumla ya mauzo ${fmtTZS(amount)} • Bonyeza kitufe kuona historia na kuchuja.`;}
+    renderProductSalesHistory();
+    renderIntegratedLowStock();
     renderProductCart();
   }
+  function openProductSalesModal(){
+    document.getElementById('salesFilterProduct').value='';document.getElementById('salesFilterDate').value='';
+    renderProductSalesHistory();document.getElementById('productSalesModal').classList.add('open');
+  }
+  function closeProductSalesModal(){document.getElementById('productSalesModal').classList.remove('open');}
+  function clearProductSalesFilters(){document.getElementById('salesFilterProduct').value='';document.getElementById('salesFilterDate').value='';renderProductSalesHistory();}
+  function renderProductSalesHistory(){
+    ensureInventoryData();const body=document.getElementById('productSalesBody');if(!body)return;
+    const term=(document.getElementById('salesFilterProduct')?.value||'').trim().toLowerCase();
+    const date=document.getElementById('salesFilterDate')?.value||'';
+    const rows=db.productSales.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).filter(s=>(!date||s.date===date)&&(!term||(s.items||[]).some(i=>String(i.name||'').toLowerCase().includes(term))));
+    body.innerHTML=rows.length?rows.map(s=>`<tr><td>${escapeHtml(s.date)}</td><td>${escapeHtml((s.items||[]).map(i=>i.name+' × '+i.qty).join(', '))}</td><td>${(s.items||[]).reduce((a,i)=>a+Number(i.qty||0),0)}</td><td>${fmtTZS(s.total)}</td><td>${fmtTZS(s.grossProfit)}</td></tr>`).join(''):'<tr><td colspan="5" class="pro-empty">Hakuna mauzo yanayolingana na kichujio.</td></tr>';
+    const summary=document.getElementById('productSalesFilterSummary');if(summary){const qty=rows.reduce((n,s)=>n+(s.items||[]).reduce((a,i)=>a+Number(i.qty||0),0),0);summary.innerHTML=`<div class="debt-stat"><span class="bucket-label">Rekodi</span><strong>${rows.length}</strong></div><div class="debt-stat"><span class="bucket-label">Mauzo</span><strong>${fmtTZS(rows.reduce((n,s)=>n+Number(s.total||0),0))}</strong></div><div class="debt-stat"><span class="bucket-label">Vipande</span><strong>${qty}</strong></div>`;}
+  }
+
   function addProductToCart(){
     ensureInventoryData(); const id=document.getElementById('posProductSelect').value;const qty=Number(document.getElementById('posQty').value);
     const p=db.products.find(x=>x.id===id);if(!p)return showToast('Chagua bidhaa kwanza.');
@@ -3801,7 +3914,7 @@ ${String(userQuestion || "").trim()}
     const supplier=document.getElementById('purchaseSupplier').value.trim();const note=document.getElementById('purchaseNote').value.trim();
     db.transactions.push({id:'tx-purchase-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),type:'expense',date,amount,item:p.name+' ('+qty+' pcs)',note:['Manunuzi ya stock',supplier,note].filter(Boolean).join(' • '),category:'inventory_purchase',productId:p.id,qty,unitCost:cost});
     db.stockMovements.push({id:inventoryId(),productId:p.id,type:'purchase',qty,costPrice:cost,date,supplier,note});
-    saveDB();e.target.reset();document.getElementById('purchaseDate').value=getTodayStr();renderAll();renderInventory();showToast('Manunuzi yamehifadhiwa; stock imeongezeka.');
+    db.shoppingList.forEach(x=>{if(String(x.productId||'')===String(p.id)){x.stock=Number(p.stock||0);x.checked=false;}});saveDB();e.target.reset();document.getElementById('purchaseDate').value=getTodayStr();renderAll();renderInventory();renderShoppingList();renderIntegratedLowStock();showToast('Manunuzi yamehifadhiwa; stock imeongezeka.');
   }
 
   // ====== MAHESABU YA MIFUKO ======
