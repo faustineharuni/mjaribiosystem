@@ -1244,7 +1244,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
     <div class="card" style="padding:13px;margin-bottom:14px;box-shadow:none;">
       <div class="card-title" style="font-size:.94rem;margin-bottom:8px;">📥 Rekodi Restocking / Manunuzi</div>
       <form onsubmit="recordProductPurchase(event)">
-        <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost()" required><option value="">Chagua bidhaa...</option></select>
+        <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost(this)" required><option value="">Chagua bidhaa...</option></select>
         <div class="row-inputs"><div><label>Idadi iliyonunuliwa</label><input id="purchaseQty" type="number" min="1" step="1" required></div><div><label>Bei ya kununua kwa kipande</label><input id="purchaseCost" type="number" min="0" step="any" required></div></div>
         <div class="row-inputs"><div><label>Tarehe</label><input id="purchaseDate" type="date" required></div><div><label>Supplier (hiari)</label><input id="purchaseSupplier" type="text" placeholder="Jina la supplier"></div></div>
         <label>Maelezo (hiari)</label><input id="purchaseNote" type="text" placeholder="Namba ya risiti / maelezo">
@@ -1281,7 +1281,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#60a5fa!import
     <div class="sales-entry-panel" style="margin-bottom:14px;">
       <div class="card-title" style="font-size:.9rem;margin-bottom:10px;">📥 Restocking ya bidhaa zilizosajiliwa</div>
       <form onsubmit="recordProductPurchase(event)">
-        <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost()" required><option value="">Chagua bidhaa...</option></select>
+        <label>Bidhaa</label><select id="purchaseProduct" onchange="fillPurchaseCost(this)" required><option value="">Chagua bidhaa...</option></select>
         <div class="row-inputs"><div><label>Idadi iliyonunuliwa</label><input id="purchaseQty" type="number" min="1" step="1" required></div><div><label>Bei ya kununua kwa kipande</label><input id="purchaseCost" type="number" min="0" step="any" required></div></div>
         <div class="row-inputs"><div><label>Tarehe</label><input id="purchaseDate" type="date" required></div><div><label>Supplier (hiari)</label><input id="purchaseSupplier" type="text" placeholder="Jina la supplier"></div></div>
         <label>Maelezo (hiari)</label><input id="purchaseNote" type="text" placeholder="Namba ya risiti / maelezo">
@@ -3946,16 +3946,28 @@ ${question}
     items.forEach(i=>{const p=db.products.find(x=>x.id===i.productId);p.stock=Number(p.stock||0)-i.qty;db.stockMovements.push({id:inventoryId(),productId:p.id,type:'sale',qty:-i.qty,costPrice:i.unitCost,date,note:'Mauzo '+saleId,saleId});});
     saveDB();clearProductCart();document.getElementById('posSaleNote').value='';renderAll();renderInventory();showToast('Mauzo yamehifadhiwa na stock imepunguzwa.');
   }
-  function fillPurchaseCost(){const p=db.products.find(x=>x.id===document.getElementById('purchaseProduct').value);if(p)document.getElementById('purchaseCost').value=Number(p.costPrice||0);}
+  function fillPurchaseCost(selectEl){
+    const form=selectEl && selectEl.closest('form');
+    if(!form)return;
+    const p=db.products.find(x=>x.id===selectEl.value);
+    const costInput=form.querySelector('#purchaseCost');
+    if(p&&costInput)costInput.value=Number(p.costPrice||0);
+  }
   function recordProductPurchase(e){
-    e.preventDefault();ensureInventoryData();const p=db.products.find(x=>x.id===document.getElementById('purchaseProduct').value);const qty=Number(document.getElementById('purchaseQty').value);const cost=Number(document.getElementById('purchaseCost').value);const date=document.getElementById('purchaseDate').value||getTodayStr();
+    e.preventDefault();ensureInventoryData();
+    const form=e.currentTarget;
+    const field=id=>form.querySelector('#'+id);
+    const p=db.products.find(x=>x.id===field('purchaseProduct')?.value);
+    const qty=Number(field('purchaseQty')?.value);
+    const cost=Number(field('purchaseCost')?.value);
+    const date=field('purchaseDate')?.value||getTodayStr();
     if(!p||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0)return showToast('Taarifa za manunuzi hazijakamilika.');
     const amount=qty*cost; if(!confirm(`Hifadhi manunuzi ya ${qty} × ${p.name} kwa jumla ${fmtTZS(amount)}? Kiasi hiki kitatoka kwenye mtaji.`))return;
     const oldStock=Number(p.stock||0),oldCost=Number(p.costPrice||0);p.stock=oldStock+qty;p.costPrice=p.stock>0?((oldStock*oldCost)+(qty*cost))/p.stock:cost;
-    const supplier=document.getElementById('purchaseSupplier').value.trim();const note=document.getElementById('purchaseNote').value.trim();
+    const supplier=(field('purchaseSupplier')?.value||'').trim();const note=(field('purchaseNote')?.value||'').trim();
     db.transactions.push({id:'tx-purchase-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),type:'expense',date,amount,item:p.name+' ('+qty+' pcs)',note:['Manunuzi ya stock',supplier,note].filter(Boolean).join(' • '),category:'inventory_purchase',productId:p.id,qty,unitCost:cost});
     db.stockMovements.push({id:inventoryId(),productId:p.id,type:'purchase',qty,costPrice:cost,date,supplier,note});
-    db.shoppingList.forEach(x=>{if(String(x.productId||'')===String(p.id)){x.stock=Number(p.stock||0);x.checked=false;}});saveDB();e.target.reset();document.getElementById('purchaseDate').value=getTodayStr();renderAll();renderInventory();renderShoppingList();renderIntegratedLowStock();showToast('Manunuzi yamehifadhiwa; stock imeongezeka.');
+    db.shoppingList.forEach(x=>{if(String(x.productId||'')===String(p.id)){x.stock=Number(p.stock||0);x.checked=false;}});saveDB();form.reset();if(field('purchaseDate'))field('purchaseDate').value=getTodayStr();renderAll();renderInventory();renderShoppingList();renderIntegratedLowStock();showToast('Manunuzi yamehifadhiwa; stock imeongezeka.');
   }
 
   // ====== MAHESABU YA MIFUKO ======
@@ -5325,10 +5337,13 @@ ${question}
     if(node.nodeType!==Node.TEXT_NODE||!node.nodeValue||!node.nodeValue.trim())return;
     if(!originals.has(node))originals.set(node,node.nodeValue);
     const original=originals.get(node);
-    if(lang==='sw'){node.nodeValue=original;return;}
     let value=original;
-    Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(k=>{value=value.split(k).join(translations[k]);});
-    node.nodeValue=value;
+    if(lang!=='sw'){
+      Object.keys(translations).sort((a,b)=>b.length-a.length).forEach(k=>{value=value.split(k).join(translations[k]);});
+    }
+    // Avoid writing unchanged text: the MutationObserver watches characterData.
+    // Rewriting identical values would trigger itself indefinitely and freeze the page.
+    if(node.nodeValue!==value) node.nodeValue=value;
   }
   function translateTree(root){
     if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
